@@ -130,7 +130,7 @@ function LlmBadge({ c }: { c: ReturnType<typeof useConversation> }) {
       className={`rounded-md px-2 py-1 font-medium ring-1 ${h.llmMode === "live" ? "bg-emerald-500/10 text-emerald-300 ring-emerald-500/30" : "bg-amber-500/10 text-amber-300 ring-amber-500/30"}`}
       title={h.llmMode === "live" ? `replies: ${h.replyModel} · fast: ${h.fastModel}` : "Deterministic mock brain. Set LLM_MODE=live with an API key to use Claude."}
     >
-      {h.llmMode === "live" ? "Claude: live" : "LLM: mock"}
+      {h.llmMode === "live" ? "Claude: live" : "Demo model · API key not set"}
     </span>
   );
 }

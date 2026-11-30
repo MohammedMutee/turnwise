@@ -1,0 +1,17 @@
+# Start:  docker compose up --build      then open http://localhost:3000
+# No API key needed: without one the app runs on its built-in demo model.
+# Optional: put ANTHROPIC_API_KEY=... in a .env file (see .env.example) to use Claude.
+services:
+  turnwise:
+    build: .
+    image: turnwise:latest
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      LLM_MODE: ${LLM_MODE:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      REPLY_MODEL: ${REPLY_MODEL:-claude-opus-5-5}
+      REPLY_EFFORT: ${REPLY_EFFORT:-low}
+      FAST_MODEL: ${FAST_MODEL:-claude-haiku-5-5}
+    restart: unless-stopped

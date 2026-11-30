@@ -7,11 +7,19 @@ A real-time voice assistant that knows **when to listen, when to speak, when to 
 > **You:** "Wait, make that the railway station."
 > **Turnwise** *(audio paused within ~1 ms of voice onset)*: "Got it, the railway station instead. Your cab to the railway station is confirmed…"
 
-## Quick start
+## Quick start (Docker, one command)
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:3000** (Chrome or Edge for voice mode). **No API key or `.env` is needed**: without a key the app runs on its built-in deterministic demo model, and the header shows "Demo model · API key not set". To use Claude, put `ANTHROPIC_API_KEY=...` in a `.env` file next to `docker-compose.yml` (see `.env.example`) and run the same command.
+
+## Local development
 
 ```bash
 npm install
-npm run dev          # server on :3001, client on http://localhost:5173 (Chrome or Edge)
+npm run dev          # API on :3001, client on http://localhost:5173 (hot reload)
 ```
 
 By default the server runs a **deterministic mock brain**, so everything works with no API key. To use Claude:
