@@ -300,6 +300,12 @@ export function mockReply(args: {
   if (/taj mahal/.test(n)) {
     return "The Taj Mahal is a white marble mausoleum in Agra, built by the Mughal emperor Shah Jahan in memory of his wife Mumtaz Mahal. Construction began around 1632 and took roughly twenty years. It's considered the finest example of Mughal architecture, and it's a UNESCO World Heritage Site. The best time to visit is early morning, when the marble glows pink at sunrise.";
   }
+  if (/\b(charged twice|double charg|duplicate charg|payment gateway|retries)\b/.test(n)) {
+    return "Fix the double charges first. Add an idempotency key to every payment so a retry can never charge twice, and switch from polling to the gateway's webhooks. That also removes most of your settlement mismatch. Want me to outline the steps?";
+  }
+  if (tokens(args.userText).length > 60) {
+    return "Got it, I followed all of that. Let me summarise the key points first, then we can decide what to tackle first.";
+  }
   if (/weather/.test(n)) {
     return "It's around 31 degrees and humid in Mumbai today, with a chance of light rain in the evening.";
   }

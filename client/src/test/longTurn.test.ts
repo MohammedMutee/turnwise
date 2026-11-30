@@ -62,6 +62,8 @@ async function speak(m: Pick<Monologue, "script" | "totalMs">, mode: Mode = "awa
   })();
   // 15 minutes of virtual time runs in well under a second of real time.
   for (let i = 0; i < 20_000 && !done; i++) await sched.advance(250);
+  // Let any reply finish playing (and be committed) before judging.
+  for (let i = 0; i < 600 && orch.getSnapshot().state !== "IDLE"; i++) await sched.advance(250);
   const snap = orch.getSnapshot();
   return {
     orch,
