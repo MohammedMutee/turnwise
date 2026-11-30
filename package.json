@@ -1,0 +1,16 @@
+{
+  "name": "turnwise",
+  "private": true,
+  "type": "module",
+  "workspaces": ["shared", "server", "client"],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,green \"npm -w server run dev\" \"npm -w client run dev\"",
+    "test": "npm -w server test && npm -w client test",
+    "typecheck": "npm -w server run typecheck && npm -w client run typecheck",
+    "build": "npm -w client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  }
+}
